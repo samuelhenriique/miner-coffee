@@ -5,155 +5,161 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lanchinho Miner</title>
     <link rel="icon" type="image/png" href="assets/images/logo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="assets/styles/base.css">
     <link rel="stylesheet" href="assets/styles/navegacao.css">
     <link rel="stylesheet" href="assets/styles/painel.css">
     <link rel="stylesheet" href="assets/styles/grupos.css">
-    <link rel="stylesheet" href="assets/styles/responsivo.css">
     <link rel="stylesheet" href="assets/styles/modais.css">
+    <link rel="stylesheet" href="assets/styles/avisos.css">
+    <link rel="stylesheet" href="assets/styles/responsivo.css">
+    <script>
+        // Aplica o tema antes de desenhar a página, para não piscar.
+        (function () {
+            var salvo = localStorage.getItem('lanchinho-tema');
+            var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+            if (escuro) document.documentElement.dataset.tema = 'escuro';
+        })();
+    </script>
 </head>
-<body>
-    <div class="container">
-        <header class="header">
-            <div class="logo">
-                <div class="logo-icon">
-                    <img src="assets/images/logo.png" alt="Logo Lanchinho Miner">
-                </div>
-                <div class="logo-text">
+<body data-aba="grupos">
+    <header class="topbar">
+        <div class="topbar-conteudo">
+            <div class="marca">
+                <img src="assets/images/logo.png" alt="" class="marca-logo">
+                <div class="marca-texto">
                     <h1>Lanchinho Miner</h1>
-                    <p class="subtitle">Rotacao simples para o cafe de sexta</p>
+                    <p>Rotação do café de sexta</p>
                 </div>
             </div>
-        </header>
 
-        <div class="month-navigation">
-            <button class="nav-button" id="prev-month">
-                <i class="fas fa-arrow-left"></i>
-                Mes anterior
-            </button>
-
-            <div class="current-month">
-                <h2 id="month-display" title="Clique para escolher outro mes">Agosto de 2026</h2>
-                <div class="sextas-count" id="sextas-count">0 sextas-feiras</div>
-                <input type="month" id="month-year" class="month-picker">
+            <div class="busca" role="search">
+                <span class="busca-icone" data-icone="lupa"></span>
+                <input type="search" id="busca-pessoa" placeholder="Quando é a minha vez?" aria-label="Buscar pessoa" autocomplete="off" aria-controls="busca-resultados" aria-expanded="false">
+                <div class="busca-resultados" id="busca-resultados" hidden></div>
             </div>
 
-            <button class="nav-button" id="next-month">
-                Proximo mes
-                <i class="fas fa-arrow-right"></i>
-            </button>
+            <div class="topbar-acoes">
+                <button class="contador-mini" id="contador-mini" type="button" title="Ir para o próximo café" hidden></button>
+
+                <button class="status-backup" id="status-backup" type="button" title="Exportar backup agora">
+                    <span data-icone="banco-de-dados"></span>
+                    <span class="status-backup-texto" id="status-backup-texto">Backup</span>
+                </button>
+
+                <button class="topbar-botao botao-tema" id="alternar-tema" type="button" title="Alternar modo escuro" aria-label="Alternar modo escuro">
+                    <span class="icone-lua" data-icone="lua"></span>
+                    <span class="icone-sol" data-icone="sol"></span>
+                </button>
+
+                <button class="topbar-botao" id="copiar-lista" type="button" title="Copiar os grupos do mês como texto" aria-label="Copiar lista">
+                    <span data-icone="copiar"></span>
+                    <span class="rotulo">Copiar lista</span>
+                </button>
+            </div>
+
+            <nav class="month-navigation" aria-label="Navegação por mês">
+                <button class="botao-hoje" id="ir-para-hoje" type="button" title="Voltar para o mês atual" hidden>Hoje</button>
+
+                <button class="nav-button" id="prev-month" type="button" aria-label="Mês anterior" title="Mês anterior">
+                    <span data-icone="seta-esquerda"></span>
+                </button>
+
+                <div class="current-month">
+                    <h2 id="month-display" title="Clique para escolher outro mês">Agosto de 2026</h2>
+                    <span class="sextas-count" id="sextas-count">0 sextas-feiras</span>
+                    <input type="month" id="month-year" class="month-picker" aria-label="Escolher mês">
+                </div>
+
+                <button class="nav-button" id="next-month" type="button" aria-label="Próximo mês" title="Próximo mês">
+                    <span data-icone="seta-direita"></span>
+                </button>
+            </nav>
         </div>
+    </header>
 
+    <nav class="abas-celular" role="tablist" aria-label="Seções">
+        <button class="aba" data-aba="grupos" role="tab" aria-selected="true" type="button">
+            <span data-icone="varinha"></span> Grupos
+        </button>
+        <button class="aba" data-aba="pessoas" role="tab" aria-selected="false" type="button">
+            <span data-icone="usuarios"></span> Pessoas <span class="aba-contador" id="aba-contador">0</span>
+        </button>
+    </nav>
+
+    <div class="container">
         <div class="main-content">
-            <aside class="sidebar">
-                <section class="section">
-                    <div class="section-header">
-                        <span class="section-icon"><i class="fas fa-user-plus"></i></span>
-                        <h3 class="section-title">Adicionar participante</h3>
+            <aside class="sidebar painel-lateral">
+                <section class="bloco" aria-labelledby="titulo-participantes">
+                    <div class="bloco-cabecalho">
+                        <h3 class="bloco-titulo" id="titulo-participantes">Participantes</h3>
+                        <span class="participant-count" id="participants-count">0 ativos</span>
+                        <button class="btn-link btn-ausencias" id="abrir-ausencias" type="button" title="Férias, ausências e folgas da equipe">
+                            <span data-icone="calendario"></span> Ausências
+                        </button>
                     </div>
 
-                    <div class="section-content">
-                        <form id="add-person-form" class="add-participant-form">
-                            <div class="form-group">
-                                <input type="text" id="person-name" placeholder="Nome do participante" required>
-                            </div>
-                            <button type="submit" class="btn-add">
-                                <i class="fas fa-plus"></i>
-                                Adicionar
-                            </button>
-                        </form>
-                    </div>
+                    <form id="add-person-form" class="add-participant-form">
+                        <input type="text" id="person-name" placeholder="Adicionar pessoa" aria-label="Nome do participante" autocomplete="off" required>
+                        <button type="submit" class="btn-add" aria-label="Adicionar participante" title="Adicionar">
+                            <span data-icone="mais"></span>
+                        </button>
+                    </form>
+
+                    <ul class="participants-list" id="people-list"></ul>
                 </section>
 
-                <section class="section">
-                    <div class="section-header">
-                        <div class="participants-header">
-                            <div class="section-title-with-icon">
-                                <span class="section-icon"><i class="fas fa-users"></i></span>
-                                <h3 class="section-title">Participantes</h3>
-                            </div>
-                            <span class="participant-count" id="participants-count">0 ativos</span>
+                <section class="bloco" id="group-size-config" aria-labelledby="titulo-tamanho">
+                    <div class="bloco-linha">
+                        <h3 class="bloco-titulo" id="titulo-tamanho">Por grupo</h3>
+                        <div class="size-options" role="group" aria-label="Pessoas por grupo">
+                            <button class="size-btn selected" data-size="3" type="button">3</button>
+                            <button class="size-btn" data-size="4" type="button">4</button>
+                            <button class="size-btn" data-size="5" type="button">5</button>
                         </div>
                     </div>
-
-                    <div class="section-content">
-                        <ul class="participants-list" id="people-list"></ul>
-                    </div>
+                    <p class="ajuda">
+                        <span id="group-size-display">3</span> pessoas por sexta. Se sobrar gente, os dois últimos grupos ficam maiores.
+                    </p>
                 </section>
 
-                <section class="section">
-                    <div class="section-header">
-                        <span class="section-icon"><i class="fas fa-sliders"></i></span>
-                        <h3 class="section-title">Configuracoes</h3>
-                    </div>
-
-                    <div class="section-content">
-                        <div class="config-group">
-                            <label class="config-label">Formato</label>
-                            <div class="info-text">
-                                <strong>Um grupo por sexta-feira</strong>
-                                <small>O sistema olha o historico recente para evitar repeticoes proximas.</small>
-                            </div>
-                            <input type="hidden" name="group-formation" value="multiple" id="multiple-groups">
-                        </div>
-
-                        <div class="config-group" id="group-size-config">
-                            <label class="config-label">Tamanho base: <span id="group-size-display">3</span> pessoas</label>
-                            <div class="size-options">
-                                <button class="size-btn selected" data-size="3" type="button">3</button>
-                                <button class="size-btn" data-size="4" type="button">4</button>
-                                <button class="size-btn" data-size="5" type="button">5</button>
-                            </div>
-                            <div class="info-text">
-                                <small>Se necessario, os dois ultimos grupos recebem mais pessoas para incluir todos no mes.</small>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="section">
-                    <div class="section-header">
-                        <span class="section-icon"><i class="fas fa-database"></i></span>
-                        <h3 class="section-title">Backup</h3>
-                    </div>
-
-                    <div class="section-content">
+                <section class="bloco" aria-labelledby="titulo-backup">
+                    <div class="bloco-linha">
+                        <h3 class="bloco-titulo" id="titulo-backup">Backup</h3>
                         <div class="backup-actions">
-                            <button class="btn-secondary" id="export-data" type="button">
-                                <i class="fas fa-file-export"></i>
-                                Exportar backup
+                            <button class="btn-link" id="export-data" type="button" title="Baixar um arquivo com todos os dados">
+                                <span data-icone="exportar"></span> Exportar
                             </button>
-                            <button class="btn-secondary" id="import-data" type="button">
-                                <i class="fas fa-file-import"></i>
-                                Importar backup
+                            <button class="btn-link" id="import-data" type="button" title="Carregar um arquivo de backup">
+                                <span data-icone="importar"></span> Importar
                             </button>
                             <input type="file" id="import-file" accept="application/json" hidden>
                         </div>
-                        <p class="backup-note">Use o backup para guardar o historico ou levar os dados para outro computador.</p>
                     </div>
                 </section>
             </aside>
 
             <main class="content-area">
                 <div class="content-header">
-                    <h2 class="content-title">Grupos do mes</h2>
+                    <div>
+                        <h2 class="content-title">Grupos do mês</h2>
+                        <p class="resumo-mes" id="resumo-mes"></p>
+                    </div>
                     <div class="header-buttons">
+                        <button class="btn-ghost" id="view-groups" type="button" title="Visualizar em tela cheia" aria-label="Visualizar">
+                            <span data-icone="olho"></span>
+                            <span class="rotulo">Visualizar</span>
+                        </button>
+                        <button class="btn-ghost" id="view-history" type="button" title="Grupos de meses anteriores" aria-label="Grupos anteriores">
+                            <span data-icone="historico"></span>
+                            <span class="rotulo">Anteriores</span>
+                        </button>
+                        <button class="btn-ghost" id="download-banner" type="button" title="Baixar banner em PNG" aria-label="Baixar banner">
+                            <span data-icone="imagem"></span>
+                            <span class="rotulo">Banner</span>
+                        </button>
                         <button class="btn-generate" id="generate-groups" type="button">
-                            <i class="fas fa-wand-magic-sparkles"></i>
+                            <span data-icone="varinha"></span>
                             Gerar grupos
-                        </button>
-                        <button class="btn-view" id="view-groups" type="button">
-                            <i class="fas fa-eye"></i>
-                            Visualizar
-                        </button>
-                        <button class="btn-history" id="view-history" type="button">
-                            <i class="fas fa-clock-rotate-left"></i>
-                            Grupos anteriores
-                        </button>
-                        <button class="btn-banner" id="download-banner" type="button">
-                            <i class="fas fa-image"></i>
-                            Baixar banner
                         </button>
                     </div>
                 </div>
@@ -161,25 +167,24 @@
                 <div class="content-body" id="groups-display">
                     <div class="empty-state">
                         <h3>Nenhum grupo gerado ainda</h3>
-                        <p>Clique em "Gerar grupos" para criar os grupos deste mes.</p>
+                        <p>Clique em "Gerar grupos" para criar os grupos deste mês.</p>
                     </div>
                 </div>
+                <footer class="rodape-grupos" id="rodape-grupos"></footer>
             </main>
         </div>
     </div>
 
     <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2026 Lanchinho Miner</p>
-        </div>
+        <p>&copy; 2025 Lanchinho Miner created by Samuel Henrique</p>
     </footer>
 
     <div id="compact-view-modal" class="compact-modal">
         <div class="compact-modal-content">
             <div class="compact-header">
-                <h2 class="compact-title">Grupos do mes - <span id="compact-month"></span></h2>
-                <button class="compact-close" id="close-compact-view" type="button">
-                    <i class="fas fa-times"></i>
+                <h2 class="compact-title">Grupos de <span id="compact-month"></span></h2>
+                <button class="compact-close" id="close-compact-view" type="button" aria-label="Fechar visualização">
+                    <span data-icone="fechar"></span>
                 </button>
             </div>
             <div class="compact-body" id="compact-groups-display"></div>
@@ -190,8 +195,8 @@
         <div class="history-modal-content">
             <div class="history-header">
                 <h2>Grupos de meses anteriores</h2>
-                <button class="history-close" id="close-history" type="button" aria-label="Fechar historico">
-                    <i class="fas fa-times"></i>
+                <button class="history-close" id="close-history" type="button" aria-label="Fechar histórico">
+                    <span data-icone="fechar"></span>
                 </button>
             </div>
             <div class="history-list" id="history-list"></div>

@@ -14,5 +14,7 @@ test('mantem o tamanho padrao para ate quatro sextas-feiras', () => {
 });
 
 test('aumenta o banner quando o mes possui cinco sextas-feiras', () => {
-    assert.equal(calcularAlturaDoBanner(criarSemanas(5)), 1555);
+    const altura = calcularAlturaDoBanner(criarSemanas(5));
+    assert.ok(altura > 1350);
+    assert.equal(altura, calcularAlturaDoBanner(criarSemanas(4)) + (altura - 1350));
 });

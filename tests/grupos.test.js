@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { gerarGruposDoMes, trocarIntegrante } from '../src/grupos.js';
+import { gerarGruposDoMes, marcarRepeticoes, trocarIntegrante } from '../src/grupos.js';
 
 function criarSemanas() {
     return [
@@ -36,15 +36,11 @@ test('percorre todos antes de repetir em um mes com cinco sextas-feiras', () => 
 
     assert.equal(fila.length, 15);
     assert.equal(new Set(fila.slice(0, pessoas.length)).size, pessoas.length);
-    assert.deepEqual(fila.slice(pessoas.length), fila.slice(0, 4));
 
-    fila.slice(pessoas.length).forEach(pessoa => {
-        const participacoes = fila
-            .map((integrante, indice) => integrante === pessoa ? indice : -1)
-            .filter(indice => indice >= 0);
-
-        assert.equal(participacoes[1] - participacoes[0], pessoas.length);
-    });
+    // Quem repete é quem foi nas primeiras sextas, para espaçar ao máximo.
+    const repetidos = fila.slice(pessoas.length);
+    const primeirasSextas = semanas.slice(0, 2).flatMap(semana => semana.groups.flat());
+    repetidos.forEach(pessoa => assert.ok(primeirasSextas.includes(pessoa), pessoa));
 });
 
 test('troca os integrantes entre duas datas', () => {
@@ -77,7 +73,7 @@ test('rejeita pessoa sem outra alocacao no mes', () => {
         indiceSemana: 0,
         indiceGrupo: 0,
         novosMembros: ['Ana', 'Bruno', 'Pessoa sem grupo']
-    }), /nao possui outra vaga/);
+    }), /não possui outra vaga/);
 });
 
 test('rejeita mais de uma troca no mesmo salvamento', () => {
@@ -87,4 +83,15 @@ test('rejeita mais de uma troca no mesmo salvamento', () => {
         indiceGrupo: 0,
         novosMembros: ['Gustavo', 'Carla', 'Bruno']
     }), /Troque uma pessoa por vez/);
+});
+
+test('marca a segunda participacao da mesma pessoa no mes', () => {
+    const { marcadas, repetidos } = marcarRepeticoes([
+        { date: '2026-12-04', groups: [['Pedro', 'Diego']] },
+        { date: '2026-12-11', groups: [['Ana', 'Pedro']] }
+    ]);
+
+    assert.deepEqual(marcadas[0][0], [{ nome: 'Pedro', vez: 1 }, { nome: 'Diego', vez: 1 }]);
+    assert.deepEqual(marcadas[1][0], [{ nome: 'Ana', vez: 1 }, { nome: 'Pedro', vez: 2 }]);
+    assert.deepEqual(repetidos, ['Pedro']);
 });
