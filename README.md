@@ -1,8 +1,16 @@
-# MinerCoffee
+# CoffeeLoop
 
-Projeto para organizar os grupos do café de sexta-feira da equipe.
+Rotação justa dos grupos do café de sexta-feira da equipe.
 
 **Versão 2.0.0**
+
+## De onde surgiu a ideia
+
+Toda sexta-feira a equipe se reúne em pequenos grupos para um café. Organizar isso à mão dava trabalho: lembrar quem já tinha ido, não repetir sempre as mesmas pessoas, pular feriados e encaixar quem estava de férias.
+
+O projeto nasceu como **Lanchinho Miner**, uma página simples para sortear os grupos do mês. Com o tempo ganhou histórico, trocas, feriados, ausências e um visual novo, e na versão 2 passou a se chamar **CoffeeLoop**.
+
+O nome vem da própria lógica do app: um *loop*, um ciclo em que todo mundo passa pelo café antes de alguém repetir, e depois a roda gira de novo.
 
 ## O que faz
 
