@@ -21,3 +21,6 @@ temp/
 # Local exported backups
 backup-lanchinho-miner-*.json
 lanchinho-miner-*.png
+
+# Configuração local do Claude Code
+.claude/

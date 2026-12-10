@@ -1,364 +1,285 @@
-/* Layout Principal */
+/* Layout principal */
 .main-content {
     display: grid;
-    grid-template-columns: 350px 1fr;
+    grid-template-columns: 280px minmax(0, 1fr);
     gap: 20px;
+    /* Os dois painéis terminam na mesma altura */
+    align-items: stretch;
 }
 
-/* Sidebar */
-.sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+/* Barra lateral: um painel único, dividido em blocos por linhas finas */
+.painel-lateral {
+    background: var(--cartao);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    border: 1px solid var(--borda);
 }
 
-.section {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    border: 1px solid rgba(255, 140, 66, 0.2);
-    overflow: hidden;
-    transition: border-color 0.2s ease;
+.bloco {
+    padding: 16px;
 }
 
-.section:hover {
-    border-color: rgba(255, 140, 66, 0.4);
+.bloco + .bloco {
+    border-top: 1px solid var(--borda);
 }
 
-.section-header {
-    padding: 16px 20px;
-    border-bottom: 1px solid #e9ecef;
+.bloco-cabecalho,
+.bloco-linha {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.section-header .participants-header {
-    flex: 1;
+.bloco-cabecalho {
+    margin-bottom: 12px;
 }
 
-.section-icon {
-    font-size: 1.2rem;
-    color: #ff8c42;
-    margin-right: 8px;
-    transition: all 0.2s ease;
+.bloco-titulo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
 }
 
-.section-icon:hover {
-    color: #ff7b29;
-    transform: scale(1.1);
+.ajuda {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--texto-suave);
 }
 
-.section-title {
-    font-size: 1rem;
+/* Participantes */
+.participant-count {
+    font-size: 12px;
     font-weight: 600;
-    margin: 0;
-    color: #495057;
+    color: var(--texto-suave);
 }
 
-.section-title-with-icon {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.section-content {
-    padding: 20px;
-}
-
-/* Adicionar Participante */
 .add-participant-form {
     display: flex;
-    gap: 12px;
-    align-items: flex-end;
-}
-
-.form-group {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     gap: 6px;
+    margin-bottom: 8px;
 }
 
-.form-group input[type="text"] {
-    padding: 10px 12px;
-    border: 1px solid #dee2e6;
-    border-radius: 6px;
+.add-participant-form input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--borda-forte);
+    border-radius: var(--raio-pequeno);
     font-size: 14px;
-    background: white;
+    background: var(--cartao);
 }
 
-.form-group input[type="text"]:focus {
+.add-participant-form input:focus {
     outline: none;
-    border-color: #ff8c42;
-    box-shadow: 0 0 0 2px rgba(255, 140, 66, 0.2);
+    border-color: var(--laranja);
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.18);
 }
 
-.form-group input[type="text"]::placeholder {
+.add-participant-form input::placeholder {
     color: #adb5bd;
 }
 
 .btn-add {
-    background: #ff8c42;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--laranja);
     color: white;
     border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
+    border-radius: var(--raio-pequeno);
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 17px;
     display: flex;
     align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-}
-
-.btn-add i {
-    font-size: 16px;
+    justify-content: center;
+    transition: background-color 0.15s;
 }
 
 .btn-add:hover {
-    background: #ff7b29;
-    transform: translateY(-1px);
-}
-
-.checkbox-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-    font-size: 13px;
-    color: #6c757d;
-}
-
-.checkbox-group input[type="checkbox"] {
-    margin: 0;
-}
-
-/* Lista de Participantes */
-.participants-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-}
-
-.participant-count {
-    background: #e9ecef;
-    color: #495057;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 500;
+    background: var(--laranja-escuro);
 }
 
 .participants-list {
     list-style: none;
-    margin: 0;
-    padding: 0 4px 0 0;
-    max-height: 240px;
-    overflow-y: auto;
-}
-
-/* Scrollbar personalizada para lista de participantes */
-.participants-list::-webkit-scrollbar {
-    width: 6px;
-}
-
-.participants-list::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 3px;
-}
-
-.participants-list::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 3px;
-}
-
-.participants-list::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
-}
-
-.participants-list li {
-    display: flex;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid #f8f9fa;
-}
-
-.participants-list li:last-child {
-    border-bottom: none;
+    margin: 0 -8px;
 }
 
 .participant-item {
     display: flex;
     align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid #f8f9fa;
+    gap: 10px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 6px;
 }
 
-.participant-item:last-child {
-    border-bottom: none;
+.participant-item:hover {
+    background: var(--laranja-claro);
 }
 
-.participant-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #ff8c42;
-    color: white;
+/* Participações no mês: barrinha + número */
+.participacao {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 16px;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.participacao-barra {
+    width: 44px;
+    height: 6px;
+    background: var(--superficie);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.participacao-barra > span {
+    display: block;
+    height: 100%;
+    background: var(--laranja);
+    border-radius: 999px;
+}
+
+.participacao-numero {
+    width: 12px;
+    text-align: right;
+    font-size: 13px;
     font-weight: 600;
-    margin-right: 12px;
-    transition: all 0.2s ease;
-}
-
-.participant-avatar:hover {
-    background: #ff7b29;
-    transform: scale(1.05);
-}
-
-.participant-info {
-    flex: 1;
-    margin-right: 8px;
+    color: var(--texto-medio);
+    font-variant-numeric: tabular-nums;
 }
 
 .participant-name {
+    flex: 1;
+    min-width: 0;
     font-size: 14px;
-    font-weight: 500;
-    color: #212529;
-}
-
-.participant-status {
-    font-size: 12px;
-    color: #6c757d;
+    color: var(--texto);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .btn-remove {
     background: none;
     border: none;
-    color: #6c757d;
+    color: var(--texto-suave);
     cursor: pointer;
-    font-size: 16px;
-    padding: 4px 6px;
-    border-radius: 4px;
+    font-size: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    margin-left: auto;
-    opacity: 0.3;
-    transition: all 0.3s ease;
+    transition: opacity 0.15s, background-color 0.15s, color 0.15s;
 }
 
 .btn-remove:hover {
     background: rgba(220, 53, 69, 0.1);
-    opacity: 1;
-    transform: scale(1.1);
+    color: var(--perigo);
 }
 
-/* Configurações */
-.config-group {
-    margin-bottom: 16px;
+/* Em telas com mouse, a lixeira só aparece ao passar o mouse na linha */
+@media (hover: hover) {
+    .btn-remove {
+        opacity: 0;
+    }
+
+    .participant-item:hover .btn-remove,
+    .btn-remove:focus-visible {
+        opacity: 1;
+    }
 }
 
-.config-label {
-    display: block;
-    margin-bottom: 12px;
-    font-weight: 500;
-    color: #495057;
-    font-size: 14px;
-}
-
-/* Opções de Formação de Grupos */
-.group-formation-options {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.radio-option {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px;
-    border: 1px solid #dee2e6;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.radio-option:hover {
-    border-color: #ff8c42;
-    background: rgba(255, 140, 66, 0.05);
-}
-
-.radio-option input[type="radio"] {
-    margin: 2px 0 0 0;
-    accent-color: #ff8c42;
-}
-
-.radio-option input[type="radio"]:checked + .radio-text {
-    color: #ff8c42;
-}
-
-.radio-text, .info-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.radio-text strong, .info-text strong {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.radio-text small, .info-text small {
-    font-size: 12px;
-    color: #6c757d;
-    font-weight: 400;
-}
-
-.info-text {
-    padding: 12px;
-    background-color: #f8f9fa;
-    border: 2px solid #e9ecef;
-    border-radius: 8px;
-    color: #495057;
-}
-
+/* Tamanho do grupo: controle segmentado */
 .size-options {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+    display: inline-flex;
+    padding: 2px;
+    background: var(--superficie);
+    border-radius: var(--raio-pequeno);
 }
 
 .size-btn {
-    min-width: 36px;
-    height: 36px;
-    border: 2px solid #dee2e6;
-    background: white;
+    width: 34px;
+    height: 28px;
+    border: none;
+    background: transparent;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    color: #495057;
+    font-size: 13px;
+    color: var(--texto-medio);
+    transition: background-color 0.15s, color 0.15s;
 }
 
 .size-btn:hover {
-    border-color: #ff8c42;
-    color: #ff8c42;
+    color: var(--laranja-escuro);
 }
 
 .size-btn.selected {
-    background: #ff8c42;
-    color: white;
-    border-color: #ff8c42;
+    background: var(--cartao);
+    color: var(--laranja-escuro);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
+/* Backup: links discretos */
+.backup-actions {
+    display: flex;
+    gap: 4px;
+}
 
+.btn-link {
+    height: 28px;
+    padding: 0 8px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--texto-medio);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-link:hover {
+    background: var(--laranja-claro);
+    color: var(--laranja-escuro);
+}
+
+/* No computador, o bloco Backup fica no fim do painel e com a mesma altura
+   do rodapé dos grupos, para as linhas dos dois lados ficarem alinhadas. */
+@media (min-width: 769px) {
+    .painel-lateral {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .painel-lateral .bloco:last-child {
+        margin-top: auto;
+        height: var(--altura-rodape);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+.bloco-cabecalho .bloco-titulo {
+    margin-right: auto;
+}
+
+.btn-ausencias {
+    height: 24px;
+    padding: 0 6px;
+    font-size: 12px;
+    margin-right: -6px;
+}

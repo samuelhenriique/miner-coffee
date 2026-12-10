@@ -1,0 +1,123 @@
+/* Ícones SVG embutidos */
+.icone {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+[data-icone] {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Avisos (substituem o alert do navegador) */
+.area-de-avisos {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(380px, calc(100vw - 40px));
+}
+
+.aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--cartao);
+    border-left: 4px solid #ff8c42;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    color: var(--texto);
+    font-size: 14px;
+    animation: aviso-entrar 0.2s ease-out;
+}
+
+.aviso.saindo {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.aviso-sucesso { border-left-color: #28a745; }
+.aviso-erro { border-left-color: #dc3545; }
+
+.aviso-icone {
+    font-size: 18px;
+    line-height: 1;
+    color: #ff8c42;
+}
+
+.aviso-sucesso .aviso-icone { color: #28a745; }
+.aviso-erro .aviso-icone { color: #dc3545; }
+
+.aviso-texto {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.aviso-fechar {
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 2px;
+}
+
+.aviso-fechar:hover { color: var(--texto); }
+
+@keyframes aviso-entrar {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Diálogo de confirmação (substitui o confirm do navegador) */
+.dialogo-confirmacao {
+    z-index: 1500;
+}
+
+.dialogo-conteudo {
+    max-width: 440px;
+}
+
+.dialogo-mensagem {
+    margin: 0;
+    color: #495057;
+}
+
+.save-btn.btn-perigo {
+    background: #dc3545;
+}
+
+.save-btn.btn-perigo:hover {
+    background: #c82333;
+}
+
+.aviso-acao {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--laranja-borda);
+    border-radius: 999px;
+    background: var(--laranja-claro);
+    color: var(--laranja-escuro);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.aviso-acao:hover {
+    background: var(--laranja);
+    border-color: var(--laranja);
+    color: white;
+}

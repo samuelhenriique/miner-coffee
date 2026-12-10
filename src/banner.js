@@ -1,73 +1,53 @@
 import { formatarData, nomeDoMes } from './datas.js';
+import { motivoSemCafe } from './calendario.js';
 
-export function baixarBannerDoMes({ semanas, mes }) {
+// Mesmo visual dos cartões da tela: fundo claro, cartões brancos,
+// data grande em laranja à esquerda e os nomes em lista.
+const CORES = {
+    fundo: '#f6f5f3',
+    cartao: '#ffffff',
+    borda: '#ebe7e3',
+    laranja: '#ff8c42',
+    laranjaEscuro: '#e8702a',
+    laranjaClaro: '#fff4ec',
+    texto: '#1f2328',
+    textoMedio: '#57606a',
+    textoSuave: '#8c959f'
+};
+
+const FONTE = 'Segoe UI, Inter, Arial, sans-serif';
+const LARGURA = 1080;
+const MARGEM = 72;
+const TOPO = 330;
+const ESPACO_ENTRE_CARTOES = 24;
+const RODAPE = 150;
+const ALTURA_DA_LINHA = 46;
+
+export function baixarBannerDoMes({ semanas, mes, ausencias = [] }) {
     const canvas = document.createElement('canvas');
-    const width = 1080;
-    const height = calcularAlturaDoBanner(semanas);
+    const altura = calcularAlturaDoBanner(semanas);
     const ctx = canvas.getContext('2d');
 
-    canvas.width = width;
-    canvas.height = height;
+    canvas.width = LARGURA;
+    canvas.height = altura;
 
-    ctx.fillStyle = '#fff8f2';
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = CORES.fundo;
+    ctx.fillRect(0, 0, LARGURA, altura);
 
-    ctx.fillStyle = '#242424';
-    ctx.fillRect(0, 0, width, 210);
+    desenharCabecalho(ctx, mes);
 
-    ctx.fillStyle = '#ff8c42';
-    ctx.fillRect(0, 210, width, 12);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 60px Segoe UI, Arial';
-    ctx.textAlign = 'center';
-    ctx.fillText('Lanchinho Miner', width / 2, 82);
-
-    ctx.font = '500 34px Segoe UI, Arial';
-    ctx.fillText(`Grupos de ${nomeDoMes(mes)}`, width / 2, 138);
-
-    ctx.font = '400 25px Segoe UI, Arial';
-    ctx.fillText('Cafe de sexta-feira da equipe', width / 2, 180);
-
-    let y = 285;
-    let groupCounter = 1;
-
+    let y = TOPO;
     semanas.forEach(semana => {
-        ctx.fillStyle = '#ff8c42';
-        desenharRetanguloArredondado(ctx, 70, y, width - 140, 58, 16);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 27px Segoe UI, Arial';
-        ctx.textAlign = 'left';
-        ctx.fillText(formatarData(semana.date, { weekday: 'long', day: '2-digit', month: 'long' }), 100, y + 38);
-        y += 90;
-
-        semana.groups.forEach(grupo => {
-            ctx.fillStyle = '#ffffff';
-            desenharRetanguloArredondado(ctx, 90, y, width - 180, 118, 18);
-            ctx.fill();
-
-            ctx.strokeStyle = '#f2d1b8';
-            ctx.lineWidth = 2;
-            desenharRetanguloArredondado(ctx, 90, y, width - 180, 118, 18);
-            ctx.stroke();
-
-            ctx.fillStyle = '#242424';
-            ctx.font = '700 28px Segoe UI, Arial';
-            ctx.fillText(`Grupo ${groupCounter++}`, 120, y + 42);
-
-            ctx.fillStyle = '#505050';
-            ctx.font = '500 26px Segoe UI, Arial';
-            quebrarTexto(ctx, grupo.join('  |  '), 120, y + 82, width - 240, 31);
-            y += 146;
-        });
+        const feriado = semana.semCafe || motivoSemCafe(semana.date, ausencias);
+        const alturaDesteCartao = alturaDoCartao(semana);
+        desenharCartao(ctx, { semana, y, altura: alturaDesteCartao, feriado });
+        y += alturaDesteCartao + ESPACO_ENTRE_CARTOES;
     });
 
-    ctx.fillStyle = '#242424';
-    ctx.font = '500 23px Segoe UI, Arial';
     ctx.textAlign = 'center';
-    ctx.fillText('Bom cafe e boa conversa!', width / 2, height - 70);
+    ctx.fillStyle = CORES.textoMedio;
+    ctx.font = `500 26px ${FONTE}`;
+    ctx.fillText('Bom café e boa conversa! ☕', LARGURA / 2, altura - 70);
 
     const link = document.createElement('a');
     link.download = `lanchinho-miner-${mes}.png`;
@@ -76,44 +56,117 @@ export function baixarBannerDoMes({ semanas, mes }) {
 }
 
 export function calcularAlturaDoBanner(semanas) {
-    const quantidadeDeGrupos = semanas.reduce(
-        (total, semana) => total + semana.groups.length,
-        0
-    );
-    const alturaDoConteudo = 285 + (semanas.length * 90) + (quantidadeDeGrupos * 146);
-
-    return Math.max(1350, alturaDoConteudo + 90);
+    const conteudo = semanas.reduce((total, semana) => total + alturaDoCartao(semana) + ESPACO_ENTRE_CARTOES, 0);
+    return Math.max(1350, TOPO + conteudo - ESPACO_ENTRE_CARTOES + RODAPE);
 }
 
-function desenharRetanguloArredondado(ctx, x, y, width, height, radius) {
-    ctx.beginPath();
-    ctx.moveTo(x + radius, y);
-    ctx.lineTo(x + width - radius, y);
-    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-    ctx.lineTo(x + width, y + height - radius);
-    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-    ctx.lineTo(x + radius, y + height);
-    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-    ctx.lineTo(x, y + radius);
-    ctx.quadraticCurveTo(x, y, x + radius, y);
-    ctx.closePath();
+function alturaDoCartao(semana) {
+    const pessoas = semana.groups.flat().length;
+    return Math.max(150, 56 + pessoas * ALTURA_DA_LINHA);
 }
 
-function quebrarTexto(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = text.split(' ');
-    let line = '';
+function desenharCabecalho(ctx, mes) {
+    ctx.textAlign = 'left';
 
-    words.forEach((word, index) => {
-        const testLine = line ? `${line} ${word}` : word;
+    ctx.fillStyle = CORES.laranja;
+    retanguloArredondado(ctx, MARGEM, 90, 64, 64, 18);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 34px ${FONTE}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('☕', MARGEM + 32, 134);
 
-        if (ctx.measureText(testLine).width > maxWidth && line) {
-            ctx.fillText(line, x, y);
-            line = word;
-            y += lineHeight;
-        } else {
-            line = testLine;
-        }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = CORES.laranjaEscuro;
+    ctx.font = `700 22px ${FONTE}`;
+    ctx.fillText('LANCHINHO MINER · CAFÉ DE SEXTA', MARGEM + 88, 116);
+    ctx.fillStyle = CORES.textoSuave;
+    ctx.font = `500 22px ${FONTE}`;
+    ctx.fillText('Grupos do mês', MARGEM + 88, 146);
 
-        if (index === words.length - 1 && line) ctx.fillText(line, x, y);
+    ctx.fillStyle = CORES.texto;
+    ctx.font = `800 76px ${FONTE}`;
+    ctx.fillText(nomeDoMes(mes), MARGEM, 256);
+
+    ctx.fillStyle = CORES.laranja;
+    retanguloArredondado(ctx, MARGEM, 284, 96, 8, 4);
+    ctx.fill();
+}
+
+function desenharCartao(ctx, { semana, y, altura, feriado }) {
+    const x = MARGEM;
+    const largura = LARGURA - MARGEM * 2;
+    const larguraDaData = 230;
+
+    ctx.save();
+    if (feriado) ctx.globalAlpha = 0.45;
+
+    ctx.fillStyle = CORES.cartao;
+    retanguloArredondado(ctx, x, y, largura, altura, 22);
+    ctx.fill();
+    ctx.strokeStyle = CORES.borda;
+    ctx.lineWidth = 2;
+    if (feriado) ctx.setLineDash([10, 8]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Faixa da data
+    ctx.save();
+    retanguloArredondado(ctx, x, y, largura, altura, 22);
+    ctx.clip();
+    ctx.fillStyle = feriado ? '#f1f3f5' : CORES.laranjaClaro;
+    ctx.fillRect(x, y, larguraDaData, altura);
+    ctx.restore();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = feriado ? CORES.textoSuave : CORES.laranjaEscuro;
+    ctx.font = `800 54px ${FONTE}`;
+    ctx.fillText(formatarData(semana.date, { year: undefined }), x + 34, y + altura / 2 + 8);
+    ctx.fillStyle = CORES.textoSuave;
+    ctx.font = `500 22px ${FONTE}`;
+    ctx.fillText('sexta-feira', x + 36, y + altura / 2 + 42);
+
+    // Nomes
+    const nomes = semana.groups.flat();
+    const inicioDosNomes = y + (altura - nomes.length * ALTURA_DA_LINHA) / 2 + 31;
+    ctx.font = `600 30px ${FONTE}`;
+    nomes.forEach((nome, indice) => {
+        const linhaY = inicioDosNomes + indice * ALTURA_DA_LINHA;
+        ctx.fillStyle = CORES.laranja;
+        ctx.beginPath();
+        ctx.arc(x + larguraDaData + 44, linhaY - 10, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = CORES.texto;
+        ctx.fillText(nome, x + larguraDaData + 66, linhaY);
     });
+
+    ctx.restore();
+
+    if (feriado) {
+        const texto = feriado === 'Folga da equipe' ? 'Folga da equipe' : `Feriado · ${feriado}`;
+        ctx.font = `700 26px ${FONTE}`;
+        const larguraDoSelo = ctx.measureText(texto).width + 56;
+        const seloX = x + larguraDaData + (largura - larguraDaData - larguraDoSelo) / 2;
+        const seloY = y + altura / 2 - 26;
+
+        ctx.fillStyle = CORES.laranjaClaro;
+        retanguloArredondado(ctx, seloX, seloY, larguraDoSelo, 52, 26);
+        ctx.fill();
+        ctx.strokeStyle = '#ffd2b3';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = CORES.laranjaEscuro;
+        ctx.textAlign = 'center';
+        ctx.fillText(texto, seloX + larguraDoSelo / 2, seloY + 35);
+    }
+}
+
+function retanguloArredondado(ctx, x, y, largura, altura, raio) {
+    ctx.beginPath();
+    ctx.moveTo(x + raio, y);
+    ctx.arcTo(x + largura, y, x + largura, y + altura, raio);
+    ctx.arcTo(x + largura, y + altura, x, y + altura, raio);
+    ctx.arcTo(x, y + altura, x, y, raio);
+    ctx.arcTo(x, y, x + largura, y, raio);
+    ctx.closePath();
 }

@@ -1,44 +1,314 @@
-/* Responsive */
+/* Tablet: barra lateral mais estreita */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+}
+
+/* Celular: uma coluna, com abas para alternar entre Grupos e Pessoas */
 @media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+
+    .topbar-conteudo {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .marca-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .marca-texto p {
+        display: none;
+    }
+
+    .marca-texto h1 {
+        font-size: 16px;
+    }
+
+    .current-month {
+        min-width: 0;
+    }
+
+    .current-month h2 {
+        font-size: 15px;
+    }
+
+    .nav-button {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .abas-celular {
+        display: flex;
+        gap: 4px;
+        padding: 6px 12px;
+        background: var(--cartao);
+        border-bottom: 1px solid var(--borda);
+        position: sticky;
+        top: 53px;
+        z-index: 99;
+    }
+
+    .aba {
+        flex: 1;
+        height: 38px;
+        border: none;
+        background: transparent;
+        border-radius: var(--raio-pequeno);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--texto-suave);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+    }
+
+    .aba[aria-selected="true"] {
+        background: var(--laranja-claro);
+        color: var(--laranja-escuro);
+    }
+
+    .aba-contador {
+        font-size: 11px;
+        background: var(--cartao);
+        border: 1px solid var(--borda);
+        padding: 0 6px;
+        border-radius: 999px;
+    }
+
     .main-content {
         grid-template-columns: 1fr;
+        align-items: start;
     }
-    
-    .sidebar {
-        order: 2;
-    }
-    
-    .content-area {
-        order: 1;
-    }
-    
-    .month-navigation {
-        padding: 16px 20px;
-    }
-    
-    .nav-button {
-        font-size: 13px;
-        padding: 6px 10px;
+
+    body[data-aba="grupos"] .sidebar,
+    body[data-aba="pessoas"] .content-area {
+        display: none;
     }
 
     .content-header {
-        align-items: stretch;
+        padding: 14px;
+    }
+
+    .content-body {
+        padding: 14px;
     }
 
     .header-buttons {
         width: 100%;
-        justify-content: stretch;
     }
 
-    .header-buttons button {
-        flex: 1 1 140px;
+    .header-buttons .btn-ghost {
+        width: 42px;
+        padding: 0;
+        justify-content: center;
+        font-size: 17px;
+    }
+
+    .header-buttons .rotulo {
+        display: none;
+    }
+
+    .header-buttons .btn-generate {
+        flex: 1;
         justify-content: center;
     }
 
-    .add-participant-form {
-        flex-direction: column;
-        align-items: stretch;
+    .grade-grupos {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+    }
+
+    .cartao-topo {
+        padding: 10px 12px;
+        align-items: flex-start;
+    }
+
+    .cartao-dia {
+        font-size: 19px;
+    }
+
+    /* O cinza do cartão já indica que a data passou */
+    .cartao-semana {
+        display: none;
+    }
+
+    /* No celular não cabe o selo e o lápis: a borda laranja já marca o próximo */
+    .selo-proximo {
+        display: none;
+    }
+
+    .cartao-membros {
+        padding: 8px 12px;
+    }
+
+    .membro {
+        font-size: 13px;
+        align-items: flex-start;
+    }
+
+    .membro-nome {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .edit-sections {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .current-members {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .area-de-avisos {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
     }
 }
 
+@media (max-width: 380px) {
+    .marca-texto {
+        display: none;
+    }
+}
 
+/* Telas grandes (1440px ou mais): um pouco maior para aproveitar o espaço, sem exagero */
+@media (min-width: 1440px) {
+    .container {
+        padding: 24px 32px;
+    }
+
+    .topbar-conteudo {
+        padding: 10px 32px;
+    }
+
+    .marca-texto h1 {
+        font-size: 22px;
+    }
+
+    .current-month h2 {
+        font-size: 20px;
+    }
+
+    .main-content {
+        grid-template-columns: 310px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .participant-name {
+        font-size: 15px;
+    }
+
+    .participant-item {
+        height: 36px;
+    }
+
+    .content-title {
+        font-size: 19px;
+    }
+
+    .content-body {
+        padding: 24px;
+    }
+
+    .grade-grupos {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 18px;
+    }
+
+    .cartao-topo {
+        padding: 18px 20px;
+    }
+
+    .cartao-dia {
+        font-size: 30px;
+    }
+
+    .cartao-semana,
+    .selo-proximo {
+        font-size: 13px;
+    }
+
+    .cartao-membros {
+        padding: 10px 20px 14px;
+    }
+
+    .membro {
+        font-size: 16px;
+        padding: 10px 6px;
+    }
+
+    .selo-repeticao {
+        font-size: 12px;
+    }
+
+    .edit-group-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .participacao-barra {
+        width: 56px;
+    }
+
+    .participacao-numero {
+        font-size: 14px;
+    }
+}
+
+/* Celular: topo em duas linhas — logo + mês / busca + ações */
+@media (max-width: 768px) {
+    .topbar-conteudo {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .marca { order: 1; }
+    .month-navigation { order: 2; margin-left: auto; }
+    .busca { order: 3; flex: 1 1 200px; max-width: none; min-width: 0; }
+    .topbar-acoes { order: 4; margin-left: 0; gap: 6px; }
+
+    .busca-resultados {
+        min-width: 0;
+        right: -110px;
+    }
+
+    .status-backup,
+    .topbar-botao {
+        width: 36px;
+        padding: 0;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    .status-backup.alerta::before {
+        position: absolute;
+        transform: translate(11px, -11px);
+    }
+
+    .status-backup {
+        position: relative;
+    }
+
+    .botao-hoje {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .abas-celular {
+        top: var(--altura-topo, 99px);
+    }
+}
