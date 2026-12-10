@@ -36,5 +36,5 @@ createServer(async (requisicao, resposta) => {
         resposta.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Arquivo não encontrado');
     }
 }).listen(PORTA, '127.0.0.1', () => {
-    console.log(`CoffeeLoop rodando em http://localhost:${PORTA}`);
+    console.log(`Lanchinho Miner rodando em http://localhost:${PORTA}`);
 });

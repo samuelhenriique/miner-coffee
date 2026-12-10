@@ -50,7 +50,7 @@ export function baixarBannerDoMes({ semanas, mes, ausencias = [] }) {
     ctx.fillText('Bom café e boa conversa! ☕', LARGURA / 2, altura - 70);
 
     const link = document.createElement('a');
-    link.download = `coffeeloop-${mes}.png`;
+    link.download = `lanchinho-miner-${mes}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
 }
@@ -79,7 +79,7 @@ function desenharCabecalho(ctx, mes) {
     ctx.textAlign = 'left';
     ctx.fillStyle = CORES.laranjaEscuro;
     ctx.font = `700 22px ${FONTE}`;
-    ctx.fillText('COFFEELOOP · CAFÉ DE SEXTA', MARGEM + 88, 116);
+    ctx.fillText('LANCHINHO MINER · CAFÉ DE SEXTA', MARGEM + 88, 116);
     ctx.fillStyle = CORES.textoSuave;
     ctx.font = `500 22px ${FONTE}`;
     ctx.fillText('Grupos do mês', MARGEM + 88, 146);

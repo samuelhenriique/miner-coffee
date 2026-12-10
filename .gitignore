@@ -24,5 +24,3 @@ lanchinho-miner-*.png
 
 # Configuração local do Claude Code
 .claude/
-backup-coffeeloop-*.json
-coffeeloop-*.png
