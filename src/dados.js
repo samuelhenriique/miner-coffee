@@ -100,7 +100,7 @@ export function baixarBackup(estado) {
     const link = document.createElement('a');
 
     link.href = URL.createObjectURL(arquivo);
-    link.download = `backup-lanchinho-miner-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `backup-coffeeloop-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     URL.revokeObjectURL(link.href);
 }
